@@ -1,0 +1,15 @@
+{
+  "id": "project1",
+  "title": "Project One",
+  "description": "This is the full description...",
+  "tags": ["TypeScript", "React", "WebGL"],
+  "links": [
+    { "label": "GitHub", "url": "#" },
+    { "label": "Live Demo", "url": "#" }
+  ],
+  "images": {
+    "hero": "1_hero.jpg",
+    "usage": "2_usage.png",
+    "screenshots": ["3_screen1.jpg", "4_screen2.jpg", "5_screen3.jpg"]
+  }
+}

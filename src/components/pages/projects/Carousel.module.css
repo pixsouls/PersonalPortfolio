@@ -1,0 +1,118 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* ── Main preview box ──────────────────────────────────────────────────────── */
+.preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: clip;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Arrow buttons ─────────────────────────────────────────────────────────── */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(13, 11, 18, 0.72);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 22px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.arrow:hover {
+  color: var(--text-h);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.arrowLeft  { left: var(--space-sm); }
+.arrowRight { right: var(--space-sm); }
+
+/* ── Counter ───────────────────────────────────────────────────────────────── */
+.counter {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  background: rgba(13, 11, 18, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 7px;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+  letter-spacing: 0.06em;
+}
+
+/* ── Dot selector ──────────────────────────────────────────────────────────── */
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: var(--space-xs) 0;
+}
+
+.dot {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotInner {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--border);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.dot:hover .dotInner {
+  background: var(--text-muted);
+}
+
+.dotActive .dotInner {
+  background: var(--accent);
+  transform: scale(1.4);
+}

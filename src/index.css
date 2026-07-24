@@ -1,0 +1,131 @@
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Text */
+  --text: #a89db5;
+  --text-h: #e8e3f0;
+  --text-muted: #6b6375;
+
+  /* Backgrounds */
+  --bg: #0d0b12;
+  --bg-surface: #13101a;
+  --bg-raised: #1a1624;
+
+  /* Borders / Separators */
+  --border: #2a2433;
+  --border-subtle: #1e1a28;
+
+  /* Accent — Vite purple */
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.08);
+  --accent-border: rgba(170, 59, 255, 0.35);
+  --accent-glow: rgba(170, 59, 255, 0.15);
+
+  /* Code */
+  --code-bg: #1a1624;
+
+  /* Social / chip backgrounds */
+  --social-bg: rgba(170, 59, 255, 0.06);
+
+  /* Shadows */
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.2) 0 4px 6px -2px;
+  --shadow-accent: rgba(170, 59, 255, 0.12) 0 0 24px 0;
+
+  /* Typography */
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 400ms;
+
+  font: 18px/1.6 var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 1024px) {
+  :root { font-size: 16px; }
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  height: 100%;
+  /* Scrollbar always present on html — prevents layout shift when it appears/disappears */
+  overflow-y: scroll;
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--heading); color: var(--text-h); font-weight: 600; line-height: 1.2; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Custom scrollbar — overlay, no layout impact ───────────────────────────
+   Uses overlay scrollbars so the track takes up zero layout space.
+   Webkit (Chrome, Safari, Edge). Firefox uses the shorthand below.        */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────────── */
+.divider { width: 100%; height: 1px; background: var(--border); }
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}

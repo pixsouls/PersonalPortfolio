@@ -1,0 +1,137 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  /* Slight backdrop blur for depth when scrolling */
+  backdrop-filter: blur(12px);
+  background: rgba(13, 11, 18, 0.85);
+}
+
+/* ── Primary nav ──────────────────────────────────────────────────────────────*/
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.navBtn {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 18px 28px;
+  cursor: pointer;
+  transition: color 180ms ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navBtn:hover {
+  color: var(--text-h);
+}
+
+.navBtn.active {
+  color: var(--text-h);
+}
+
+/* Active underline — 1px accent line */
+.navBtn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Separator between nav items */
+.navBtn + .navBtn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  height: 56%;
+  width: 1px;
+  background: var(--border);
+}
+
+.chevron {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text-muted);
+  transform: rotate(90deg);
+  transition: transform 220ms var(--ease-out), color 180ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(270deg);
+  color: var(--accent);
+}
+
+/* ── Sub-nav ──────────────────────────────────────────────────────────────────*/
+.subNav {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.subNavInner {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.subNavBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
+  position: relative;
+}
+
+.subNavBtn:hover {
+  color: var(--text-h);
+  background: var(--accent-bg);
+}
+
+.subNavBtn.subActive {
+  color: var(--accent);
+}
+
+.subNavBtn.subActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: var(--accent-border);
+}
+
+/* Separators between sub items */
+.subNavBtn + .subNavBtn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: var(--border-subtle);
+}

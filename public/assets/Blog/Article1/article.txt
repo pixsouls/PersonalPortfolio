@@ -1,0 +1,9 @@
+title: My First Blog Post
+date: 2025-06-15
+summary: A short introduction to who I am and what I'm building.
+
+This is the full content of my first blog article. Written in plain text for now, this will eventually support markdown.
+
+I'm a CS grad interested in the intersection of software and visual art — DSP, computer vision, creative image processing, and frontend design that feels alive.
+
+More posts coming soon.

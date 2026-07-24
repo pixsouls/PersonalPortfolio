@@ -1,0 +1,18 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.main {
+  flex: 1;
+  position: relative;
+  /* overflow:clip on the scroll axis stops x-axis bleed from slideLeft/slideRight
+     animations without creating a scroll container (which overflow:hidden would do). */
+  overflow: clip;
+}
+
+.pageWrapper {
+  min-height: calc(100vh - 57px);
+}
